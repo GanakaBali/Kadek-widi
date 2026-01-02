@@ -1,0 +1,606 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Widi Bali | Japan Car Charter</title>
+
+<!-- SplideJS -->
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@splidejs/splide@4.1.4/dist/css/splide.min.css">
+
+<!-- Font -->
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+
+<!-- Icons -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+<style>
+:root{
+  --glass-bg: rgba(255,255,255,0.15);
+  --glass-border: rgba(255,255,255,0.3);
+  --blur: blur(12px);
+  --main: #ffffff;
+}
+
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+  font-family:'Poppins', sans-serif;
+}
+
+body{
+  background: linear-gradient(135deg,#0f2027,#203a43,#2c5364);
+  color:#fff;
+  overflow-x:hidden;
+}
+
+/* ================= HERO ================= */
+.hero{
+  padding:60px 20px;
+  text-align:center;
+}
+
+.hero h1{
+  font-size:2.5rem;
+  font-weight:600;
+}
+
+.hero p{
+  opacity:.9;
+  margin-top:10px;
+}
+
+/* ================= SLIDER ================= */
+.glass{
+  background:var(--glass-bg);
+  backdrop-filter:var(--blur);
+  border:1px solid var(--glass-border);
+  border-radius:20px;
+  box-shadow:0 20px 40px rgba(0,0,0,.3);
+}
+
+.splide {
+  position: relative;
+  top: -20px;
+}
+
+.splide{
+  margin:40px auto;
+  max-width:1100px;
+}
+
+.slide-content{
+  position:absolute;
+  bottom:30px;
+  left:30px;
+  background:rgba(0,0,0,.5);
+  padding:20px;
+  border-radius:15px;
+}
+
+.slide-content h3{
+  margin-bottom:5px;
+}
+
+.btn{
+  display:inline-block;
+  margin-top:10px;
+  padding:10px 18px;
+  border-radius:30px;
+  background:#fff;
+  color:#000;
+  text-decoration:none;
+  font-size:.9rem;
+  transition:.3s;
+}
+
+.btn:hover{
+  transform:translateY(-3px);
+  background:#f5f5f5;
+}
+
+.splide__slide img{
+  width:100%;
+  height:420px;
+  object-fit:cover;
+  border-radius:20px;
+}
+
+/* ================= SERVICES ================= */
+.services{
+  padding:60px 20px;
+}
+
+.services h2{
+  text-align:center;
+  margin-bottom:40px;
+}
+
+.service-grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+  gap:25px;
+  max-width:1100px;
+  margin:auto;
+}
+
+.card{
+  padding:25px;
+  border-radius:20px;
+  transition:.4s;
+  cursor: pointer; /* make cards clickable */
+}
+
+.card:hover{
+  transform:translateY(-10px) scale(1.02);
+}
+
+.card i{
+  font-size:2rem;
+  margin-bottom:15px;
+}
+
+/* ================= PROMO ================= */
+.promo{
+  padding:60px 20px;
+  text-align:center;
+}
+
+.promo h2{
+  font-size:2rem;
+}
+
+.promo p{
+  margin:15px auto;
+  max-width:700px;
+  opacity:.9;
+}
+
+/* ================= FOOTER ================= */
+footer{
+  padding:30px;
+  text-align:center;
+}
+
+.social a{
+  color:#fff;
+  font-size:1.5rem;
+  margin:0 10px;
+  transition:.3s;
+}
+
+.social a:hover{
+  color:#ffd700;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+/* ================= MOBILE ================= */
+@media(max-width:768px){
+  .hero h1{font-size:2rem}
+  .splide__slide img{height:300px}
+}
+
+/* ================= POPUP MODAL ================= */
+.modalWrapper {
+  display:none;
+  position:fixed;
+  top:0; left:0;
+  width:100%; height:100%;
+  background:rgba(0,0,0,0.6);
+  backdrop-filter:blur(6px);
+  z-index:10000;
+  align-items:center;
+  justify-content:center;
+}
+
+.modalContent {
+  background:#fff;
+  color:#000;
+  padding: 20px;
+  border-radius: 15px;
+  max-width: 400px;
+  width: 90%;
+  text-align:center;
+  position:relative;
+}
+
+.modalContent h3 {
+  margin-bottom: 15px;
+}
+
+.modalCloseBtn {
+  margin-top:15px;
+  padding:10px 20px;
+  border:none;
+  background:#203a43;
+  color:#fff;
+  border-radius:10px;
+  cursor:pointer;
+  font-size: 1rem;
+}
+</style>
+</head>
+
+<body>
+
+<!-- HERO -->
+<section class="hero">
+  <h1>Widi Bali</h1>
+  <p>日本で安心・快適なチャーターカーサービス</p>
+  <a href="#booking" class="btn">予約はこちら</a>
+</section>
+
+
+<!-- SLIDER -->
+<section class="splide glass" aria-label="Widi Bali Slider">
+  <div class="splide__track">
+    <ul class="splide__list">
+
+      <li class="splide__slide">
+        <img src="https://images.unsplash.com/photo-1549924231-f129b911e442" alt="">
+        <div class="slide-content">
+          <h3>空港送迎</h3>
+          <p>成田・羽田・関西空港対応</p>
+          <a href="#booking" class="btn">予約する</a>
+        </div>
+      </li>
+
+      <li class="splide__slide">
+        <img src="https://images.unsplash.com/photo-1500530855697-b586d89ba3ee" alt="">
+        <div class="slide-content">
+          <h3>観光チャーター</h3>
+          <p>東京・大阪・京都</p>
+          <a href="#services" class="btn">詳細を見る</a>
+        </div>
+      </li>
+
+      <li class="splide__slide">
+        <img src="https://images.unsplash.com/photo-1518684079-3c830dcef090" alt="">
+        <div class="slide-content">
+          <h3>富士山ツアー</h3>
+          <p>人気の日帰りプラン</p>
+          <a href="#" class="btn">今すぐ予約</a>
+        </div>
+      </li>
+
+      <li class="splide__slide">
+        <img src="https://images.unsplash.com/photo-1526481280691-9069a6e87b5a" alt="">
+        <div class="slide-content">
+          <h3>ビジネス利用</h3>
+          <p>法人・VIP対応</p>
+          <a href="#" class="btn">お問い合わせ</a>
+        </div>
+      </li>
+
+      <li class="splide__slide">
+        <img src="https://images.unsplash.com/photo-1500534314209-a26db0f5a74f" alt="">
+        <div class="slide-content">
+          <h3>多言語対応</h3>
+          <p>日本語・英語・インドネシア語</p>
+          <a href="#" class="btn">安心サポート</a>
+        </div>
+      </li>
+
+      <li class="splide__slide">
+        <img src="https://images.unsplash.com/photo-1512453979798-5ea266f8880c" alt="">
+        <div class="slide-content">
+          <h3>24時間対応</h3>
+          <p>いつでも予約可能</p>
+          <a href="#" class="btn">チャット相談</a>
+        </div>
+      </li>
+
+    </ul>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section class="services" id="services">
+  <h2>サービス内容</h2>
+  <div class="service-grid">
+
+    <div class="card glass">
+      <i class="fa-solid fa-car"></i>
+      <h3>専用車チャーター</h3>
+      <p>清潔で快適な車両をご用意</p>
+    </div>
+    
+    <div class="card glass">
+      <i class="fa-solid fa-plane"></i>
+      <h3>空港送迎サービス</h3>
+      <p>成田・羽田・関西空港の送迎対応</p>
+    </div>
+    
+ <div class="card glass">
+      <i class="fa-solid fa-suitcase-rolling"></i>
+      <h3>ツアーパッケージ</h3>
+      <p>人気の観光コースをお得にご提供</p>
+    </div>
+    
+    <div class="card glass">
+      <i class="fa-solid fa-clock"></i>
+      <h3>時間自由</h3>
+      <p>お客様のスケジュールに合わせます</p>
+    </div>
+
+    <div class="card glass">
+      <i class="fa-solid fa-users"></i>
+      <h3>プロドライバー</h3>
+      <p>経験豊富・安全運転</p>
+    </div>
+
+    <div class="card glass">
+      <i class="fa-solid fa-comments"></i>
+      <h3>口コミ</h3>
+      <p>お客様からの高評価を多数頂いています</p>
+    </div>
+
+  </div>
+</section>
+
+<!-- PROMO -->
+<section class="promo glass">
+  <h2>なぜ Widi Bali？</h2>
+  <p>
+    コーディングから生まれた新しい旅の形。<br>
+    テクノロジー × ホスピタリティで、日本旅行をもっと快適に。
+  </p>
+  <a href="#" class="btn">今すぐチャーター</a>
+</section>
+<br>
+</br>
+
+<!-- Booking -->
+<section class="promo glass" id="booking">
+  <h2>予約フォーム</h2>
+  <form action="https://api.web3forms.com/submit" method="POST" id="bookingForm" style="max-width: 500px; margin: auto; text-align: left; color: #000;">
+    
+    <!-- Web3Forms API key (set your actual access key here) -->
+    <input type="hidden" name="access_key" value="your_web3forms_access_key_here" />
+    <!-- Redirect after submit -->
+    <input type="hidden" name="redirect" value="https://yourdomain.com/thank-you.html" />
+
+    <label for="name">お名前 <span style="color:red">*</span></label><br>
+    <input type="text" id="name" name="name" required style="width:100%; padding: 8px; margin: 5px 0 15px 0; border-radius: 5px; border: 1px solid #ccc;" placeholder="例：山田 太郎" />
+
+    <!-- Jumlah orang -->
+    <label for="total_people">人数 (合計) <span style="color:red">*</span></label><br>
+     <input type="number" id="total_people" name="total_people" min="1" required 
+        style="width:100%; padding: 8px; margin: 5px 0 15px 0; border-radius: 5px; border: 1px solid #ccc;" 
+        placeholder="例：3" />
+
+    <!-- Hidden div untuk input perempuan dan laki-laki -->
+    <div id="genderCounts" style="display:none;">
+
+      <label for="female_count">女性の人数</label><br>
+      <input type="number" id="female_count" name="female_count" min="0" style="width:100%; padding: 8px; margin: 5px 0 15px 0; border-radius: 5px; border: 1px solid #ccc;" placeholder="例：2" />
+
+      <label for="male_count">男性の人数</label><br>
+      <input type="number" id="male_count" name="male_count" min="0" style="width:100%; padding: 8px; margin: 5px 0 15px 0; border-radius: 5px; border: 1px solid #ccc;" placeholder="例：1" />
+
+    <small style="color:#fff;">人数の合計は「人数 (合計)」と一致してください。</small>
+    </div>
+
+    <label for="email">メールアドレス <span style="color:red">*</span></label><br>
+    <input type="email" id="email" name="email" required style="width:100%; padding: 8px; margin: 5px 0 15px 0; border-radius: 5px; border: 1px solid #ccc;" placeholder="example@example.com" />
+
+    <label for="phone">電話番号</label><br>
+    <input type="tel" id="phone" name="phone" style="width:100%; padding: 8px; margin: 5px 0 15px 0; border-radius: 5px; border: 1px solid #ccc;" placeholder="例：090-1234-5678" />
+
+    <label for="date">希望日付 <span style="color:red">*</span></label><br>
+    <input type="date" id="date" name="date" required style="width:100%; padding: 8px; margin: 5px 0 15px 0; border-radius: 5px; border: 1px solid #ccc;" />
+
+    <label for="message">メッセージ・ご要望</label><br>
+    <textarea id="message" name="message" rows="4" style="width:100%; padding: 8px; margin: 5px 0 15px 0; border-radius: 5px; border: 1px solid #ccc;" placeholder="ご希望のサービス内容などをご記入ください"></textarea>
+
+    <button type="submit" class="btn" style="padding:10px 30px; min-width: 120px;">送信</button>
+
+  </form>
+</section>
+
+<script>
+document.getElementById('total_people').addEventListener('input', function () {
+  const val = parseInt(this.value, 10);
+  const genderDiv = document.getElementById('genderCounts');
+  if (val > 0) {
+    genderDiv.style.display = 'block';
+
+    const femaleInput = document.getElementById('female_count');
+    const maleInput = document.getElementById('male_count');
+
+    // Reset if exceeding total
+    if (femaleInput.value && parseInt(femaleInput.value, 10) > val) femaleInput.value = '';
+    if (maleInput.value && parseInt(maleInput.value, 10) > val) maleInput.value = '';
+  } else {
+    genderDiv.style.display = 'none';
+    document.getElementById('female_count').value = '';
+    document.getElementById('male_count').value = '';
+  }
+});
+
+// When user inputs male_count, automatically set female_count = total_people - male_count
+document.getElementById('male_count').addEventListener('input', function() {
+  const maleVal = parseInt(this.value, 10);
+  const totalVal = parseInt(document.getElementById('total_people').value, 10);
+  const femaleInput = document.getElementById('female_count');
+
+  if (!isNaN(maleVal) && !isNaN(totalVal) && maleVal >= 0 && maleVal <= totalVal) {
+    let femaleVal = totalVal - maleVal;
+    femaleInput.value = femaleVal >= 0 ? femaleVal : 0;
+  } else {
+    femaleInput.value = '';
+  }
+});
+
+document.getElementById('bookingForm').addEventListener('submit', function(event) {
+  const total = parseInt(document.getElementById('total_people').value, 10);
+  const female = parseInt(document.getElementById('female_count').value, 10);
+  const male = parseInt(document.getElementById('male_count').value, 10);
+
+  const genderDiv = document.getElementById('genderCounts');
+  if (genderDiv.style.display !== 'none') {
+    if (isNaN(female) || female < 0) {
+      alert("女性の人数を正しく入力してください。");
+      event.preventDefault();
+      return;
+    }
+    if (isNaN(male) || male < 0) {
+      alert("男性の人数を正しく入力してください。");
+      event.preventDefault();
+      return;
+    }
+    if ((female + male) !== total) {
+      alert("女性と男性の人数の合計は人数 (合計) と一致する必要があります。");
+      event.preventDefault();
+      return;
+    }
+  }
+
+  const dateInput = document.getElementById('date');
+  const today = new Date();
+  today.setHours(0,0,0,0);
+  const selectedDate = new Date(dateInput.value);
+  if (selectedDate < today) {
+    alert("希望日付は今日以降の日付を選択してください。");
+    event.preventDefault();
+    return;
+  }
+});
+</script>
+
+
+<!-- FOOTER -->
+<footer>
+  <div class="social">
+    <a href="#"><i class="fab fa-instagram"></i></a>
+    <a href="#"><i class="fab fa-facebook"></i></a>
+    <a href="#"><i class="fab fa-tripadvisor"></i></a>
+  </div>
+  <p style="margin-top:15px;opacity:.7">© 2025 Widi Bali</p>
+</footer>
+
+<!-- POPUP MODALS -->
+
+<!-- 専用車チャーター -->
+<div id="popupModal" class="modalWrapper">
+  <div class="modalContent">
+    <h3>isi car charter</h3>
+    <p>清潔で快適な車両をご用意しております。ご安心してご利用ください。</p>
+    <button id="closePopup" class="modalCloseBtn">閉じる</button>
+  </div>
+</div>
+
+<!-- 空港送迎サービス -->
+<div id="popupModalAirport" class="modalWrapper">
+  <div class="modalContent">
+    <h3>空港送迎サービス</h3>
+    <p>成田・羽田・関西空港の送迎対応</p>
+    <button id="closePopupAirport" class="modalCloseBtn">閉じる</button>
+  </div>
+</div>
+
+<!-- 時間自由 -->
+<div id="popupModalTime" class="modalWrapper">
+  <div class="modalContent">
+    <h3>時間自由</h3>
+    <p>お客様のスケジュールに合わせます</p>
+    <button id="closePopupTime" class="modalCloseBtn">閉じる</button>
+  </div>
+</div>
+
+<!-- プロドライバー -->
+<div id="popupModalDriver" class="modalWrapper">
+  <div class="modalContent">
+    <h3>プロドライバー</h3>
+    <p>経験豊富・安全運転</p>
+    <button id="closePopupDriver" class="modalCloseBtn">閉じる</button>
+  </div>
+</div>
+
+<!-- ツアーパッケージ -->
+<div id="popupModalTour" class="modalWrapper">
+  <div class="modalContent">
+    <h3>ツアーパッケージ</h3>
+    <p>人気の観光コースをお得にご提供いたします。ご希望に応じてカスタマイズ可能です。</p>
+    <button id="closePopupTour" class="modalCloseBtn">閉じる</button>
+  </div>
+</div>
+
+<!-- 口コミ -->
+<div id="popupModalReview" class="modalWrapper">
+  <div class="modalContent">
+    <h3>口コミ</h3>
+    <p>多くのお客様から高評価と温かいコメントを頂いております。安心してご利用ください。</p>
+    <button id="closePopupReview" class="modalCloseBtn">閉じる</button>
+  </div>
+</div>
+
+<!-- JS -->
+<script src="https://cdn.jsdelivr.net/npm/@splidejs/splide@4.1.4/dist/js/splide.min.js"></script>
+<script>
+new Splide('.splide',{
+  type:'loop',
+  perPage:1,
+  autoplay:true,
+  interval:4000,
+  pauseOnHover:true,
+  arrows:true,
+  pagination:true
+}).mount();
+</script>
+
+<script>
+// Show popup by card title
+document.querySelectorAll('.card').forEach(card => {
+  card.addEventListener('click', () => {
+    const title = card.querySelector('h3').textContent.trim();
+    switch(title) {
+      case '専用車チャーター':
+        document.getElementById('popupModal').style.display = 'flex';
+        break;
+      case '空港送迎サービス':
+        document.getElementById('popupModalAirport').style.display = 'flex';
+        break;
+      case '時間自由':
+        document.getElementById('popupModalTime').style.display = 'flex';
+        break;
+      case 'プロドライバー':
+        document.getElementById('popupModalDriver').style.display = 'flex';
+        break;
+      case 'ツアーパッケージ':
+        document.getElementById('popupModalTour').style.display = 'flex';
+        break;
+      case '口コミ':
+        document.getElementById('popupModalReview').style.display = 'flex';
+        break;
+    }
+  });
+});
+
+// Close buttons
+document.getElementById('closePopup').onclick = () => {
+  document.getElementById('popupModal').style.display = 'none';
+};
+document.getElementById('closePopupAirport').onclick = () => {
+  document.getElementById('popupModalAirport').style.display = 'none';
+};
+document.getElementById('closePopupTime').onclick = () => {
+  document.getElementById('popupModalTime').style.display = 'none';
+};
+document.getElementById('closePopupDriver').onclick = () => {
+  document.getElementById('popupModalDriver').style.display = 'none';
+};
+document.getElementById('closePopupTour').onclick = () => {
+  document.getElementById('popupModalTour').style.display = 'none';
+};
+document.getElementById('closePopupReview').onclick = () => {
+  document.getElementById('popupModalReview').style.display = 'none';
+};
+</script>
+
+</body>
+</html>
